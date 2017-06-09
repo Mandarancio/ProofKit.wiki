@@ -1,6 +1,6 @@
 In *ProofKit* you can already find many useful ADTs, here the list:
 
-|ADT|Generators|Constructor|Operators|
+|ADT|Generators|Simplify|Operators|
 |---|----------|-----------|---------|
 |Boolean|```True() False()```|```n(Bool)```|```not(x) and(x,y) or(x,y)```|
 |Nat|```zero() succ(x)```|```n(Int)```|```add(x,y) mul(x,y) pre(x) sub(x,y) div(x,y) mod(x) lt(x,y) gt(x,y) eq(x,y) gcd(x,y) ```|
@@ -9,7 +9,7 @@ In *ProofKit* you can already find many useful ADTs, here the list:
 |[Set](https://en.wikipedia.org/wiki/Set_%28abstract_data_type%29)|```empty() cons(first, rest)```|```n([Term])```|```union(x,y) subSet(x,y) intersection(x,y) difference(x,y)  contains(x,y) size(x) rest(x) first(x) removeOne(x,y) removeAll(x,y) eq(x,y) norm(x) insert(x,y)```|
 |Sequence|```empty(), cons(value,index,rest)```|```n([Term])```|```push(value,rest), getAt(sequence, index), setAt(sequence, index, value) size(sequence)```|
 
-## Use and ADT
+## Usege of an ADT
 To use and ADT is qute simple:
 
 ```swift
@@ -25,4 +25,13 @@ let exp = Nat.gcd(Nat.n(12), Nat.n(16))
 
 print("\(ADTm.pprint(exp))" -> \(ADTm.pprint(ADTm.eval(exp)))")
 //(12 gcd 16) -> 4
+```
+
+## Simplify generator
+
+While generators and operators are the natural way to implement and use the ADT, for simpler generation of complex terms simplified generator are added, for example:
+```swift 
+let a = Nat.n(5) //instead of Nat.succ(Nat.succ(Nat.succ(....
+let b = Set.n([Nat.n(1), Nat.n(2), Nat.n(4), Nat.n(5)]) // insead of Set.cons(Nat.n(5), Set.cons(Nat.n(4), ...
+let c = Integer.n(-3) // instead of Integer.int(2,5) or Integer.int(0,3)
 ```
