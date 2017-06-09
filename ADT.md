@@ -19,7 +19,7 @@ let a = Nat.succ(Nat.zero()) // 1
 let b = Nat.succ(Nat.succ(a)) // 3
 
 print("\(ADTm.pprint(a+b))" -> \(ADTm.pprint(ADTm.eval(a+b)))")
-// (1 + 3) -> 4
+//(1 + 3) -> 4
 
 let exp = Nat.gcd(Nat.n(12), Nat.n(16))
 
