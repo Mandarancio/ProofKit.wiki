@@ -124,6 +124,7 @@ class Char: ADT{
 ```
 
 Again the operator is a static function ```(Term...)->Term``` as the generators and again you have to declare it in the constructor, however this time is more complex as you have to define also the axioms as list of [[Rules|Rule]], the syntax is ```add_operator(_ name: String, _ operator: (Term...)->Term, _ axioms: [Rule], _ footprint: [String])```. 
+
 The [[footprint|Operator#footprint]] is the types that the operators take as input, e.g. for the natural add it will be ```["nat","nat"]```, if your operator take any type as input (as for example some operator of set) you can use the keyword ```"any"```.
 
 Finally to end your ADT you need to implement 3 more functions:
