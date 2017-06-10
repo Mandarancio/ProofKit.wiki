@@ -17,8 +17,16 @@ After compiling the demos the executable will be found in the folder ```Demo/.bu
 ```
 
 ## List of Demos
-
+There are 4 currently available demos:
 ### ADTDemo
+
+In this demo you will see how to create, add and use a new [[ADT|ADT#create-a-new-adt]].
+
 ### GoalDemo
+
+In this demo you will see how to create complex logical expression using [[LogicKit|LogicKit-integration]]
+
 ### EqProofDemo
+In this demo you will see how to [[proof|Proofs]] a conjecture.
 ### ProofKitDemo
+Finally this demo will show you many different ADTs and its operator and axioms.
