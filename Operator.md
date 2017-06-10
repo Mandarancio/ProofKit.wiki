@@ -34,3 +34,10 @@ Few operators have a simplified syntax (by the overloading of the swift operator
 |less     |<      |Nat, Integer    |
 |and      |&amp;&amp;|Boolean      |
 |or       |&#124;&#124;|Boolean    |
+
+Different syntax:
+```
+let exp1 = Nat.add(Nat.n(3), Nat.n(4))
+let exp2 = Nat.n(3) + Nat.n(4)
+```
+The two expressions are equivalent.
