@@ -38,8 +38,8 @@ let c = Integer.n(-3) // instead of Integer.int(2,5) or Integer.int(0,3)
 
 ## Create a new ADT
 
-If you wish to extend the list of ADTs with a new custom ADT I suggest you to look at the demo Demo/Source/ADTDemo
-
+If you wish to extend the list of ADTs with a new custom ADT I suggest you to look at the demo ```Demo/Source/ADTDemo```
+### New Class
 First you have to implement the new ADT class, that should inherit from ADT, for example if you wish add the Char ADT class (that is nothing else that a long enumeration of characters:
 
 ```swift 
@@ -144,4 +144,12 @@ class Char: ADT{
 ```
 The function ```belong``` is very important as permit to use your ADT to create complex [[logical expression|LogicKit-integration]], and it should generate a Goal that is capable to identify if a Term belong to your ADT. 
 
-The function ```pprint``` is not really mandatory but is highly recommended as in this way you will be capable to [[print nicely||ADTManager-and-ADTm#Pretty-Print]] your term   
+The function ```pprint``` is not really mandatory but is highly recommended as in this way you will be capable to [[print nicely|ADTManager-and-ADTm#Pretty-Print]] your term.
+
+### ADTManager Integration
+
+Once the class is created remember to integrate it to the ```ADTManager``` to be able to evaluate expression, pretty print it, etc, to do so:
+```swift
+ADTm["char"] = Char()
+```
+Now you are ready to use it!
