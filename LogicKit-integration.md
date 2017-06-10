@@ -4,10 +4,10 @@ In particular the functions that make it possible are ```ADTm.geval(Term, Term)`
 
 |Syntax| Semantic| Function called|
 |---|---|----|
-|```Term ∈ ADT.Type: Goal```|  Term in ADT|```ADT.belong(Term)```|
-|```Term < ADT.Type: Goal```|  Term in ADT|```ADT.belong(Term)```|
-|```Goal => Goal: Goal```| Goal such that Goal |```Goal && Goal```|
-|```Term <-> Term: Goal```| evalue(Term) equal to evalue(Term) | ```ADTm.geval(Term, Term)```|
+|```Term ∈ ADT.Type```|  Term in ADT|```ADT.belong(Term)```|
+|```Term < ADT.Type```|  Term in ADT|```ADT.belong(Term)```|
+|```Goal => Goal```| Goal such that Goal |```Goal && Goal```|
+|```Term <-> Term```| evalue(Term) equal to evalue(Term) | ```ADTm.geval(Term, Term)```|
 
 Using this syntax is possible for example to write expression such as ``` x ∈ Nat && y ∈ Nat : (x+y) = 6  && (x<y)```:
 
