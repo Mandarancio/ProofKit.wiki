@@ -56,7 +56,7 @@ class Char: ADT{
 ```
 
 Then you should add some generators:
-```
+```swift
 class Char: ADT{
   // ADT Constructor
   public init(){
@@ -82,3 +82,66 @@ class Char: ADT{
 ```
 The static function are the generators, however you have to declare it in the constructor using the method ```add_generator(_ name: String, _ generator: (Term...)->Term, arity: Int = 0)```. In this way the ADT knows the generator and will use it for example for the inductive proof.
 
+Then if you wish to some operator the procedure is similar:
+
+```swift
+// A Simple custom ADT: Char
+class Char: ADT{
+  // ADT Constructor
+  public init(){
+    super.init("char") // name of your adt
+    // add your generators with its arity (by default 0)
+    self.add_generator("a", Char.a)
+    self.add_generator("b", Char.b)
+    self.add_generator("c", Char.c)
+    // .....
+
+    // add your operators, and its axioms and arity (by default 2)
+    self.add_operator("==",Char.eq, [
+      Rule(Char.eq(Variable(named: "x"),Variable(named: "x")), Boolean.True()),
+      Rule(Char.eq(Variable(named: "x"),Variable(named: "y")), Boolean.False())
+    ], ["char", "char"])
+  }
+  // generator functions always (Term...)->Term
+  static public func a(_ :Term...)-> Term{
+    return Value<String>("a")
+  }
+  static public func b(_ :Term...)-> Term{
+    return Value<String>("b")
+  }
+  static public func c(_ :Term...)-> Term{
+    return Value<String>("c")
+  }
+  // ....
+
+  // Simple operator function (always (Term...)->Term)
+  static public func eq(_ terms: Term...)->Term{
+    return Operator.n("==",terms[0], terms[1])
+  }
+}
+```
+
+Again the operator is a static function ```(Term...)->Term``` as the generators and again you have to declare it in the constructor, however this time is more complex as you have to define also the axioms as list of [[Rules|Rule]], the syntax is ```add_operator(_ name: String, _ operator: (Term...)->Term, _ axioms: [Rule], _ footprint: [String])```. 
+The [[footprint|Operator#FootPrint]] is the types that the operators take as input, e.g. for the natural add it will be ```["nat","nat"]```, if your operator take any type as input (as for example some operator of set) you can use the keyword ```"any"```.
+
+Finally to end your ADT you need to implement 3 more functions:
+```swift
+class Char: ADT{
+  //....
+  // Goal to know if  a term belong to this adt (Goal result)
+  public class override func belong(_ term: Term ) -> Goal {
+    return term === Char.a() || term === Char.b() || term === Char.c()
+  }
+
+  // Print nicely your term
+  public override func pprint(_ term: Term) -> String{
+    if let v = (term as? Value<String>){
+      return v.wrapped
+    }
+    return "?"
+  }
+}
+```
+The function ```belong``` is very important as permit to use your ADT to create complex [[logical expression|LogicKit-integration]], and it should generate a Goal that is capable to identify if a Term belong to your ADT. 
+
+The function ```pprint``` is not really mandatory but is highly recommended as in this way you will be capable to [[print nicely||ADTManager-and-ADTm#Pretty-Print]] your term   
