@@ -2,16 +2,23 @@ As already introduced in the [[ADT|ADT]] page the operator is nothing else of a 
 To do so there is an helper struct called ```Operator```, that can create a new expression, evaluate it, pretty print it and extract their foot print:
 ```swift
 public struct Operator{
-  public static func n(_ name: String, _ operands: Term...)-> Term
-  public static func get_name(_ expression: Term) -> String
-  public static func arity(_ expression: Term) -> Int
-  public static func is_operator(_ expression: Term) -> Bool
-  public static func eval(_ expression: Term) -> Term
-  public static func pprint(_ expression: Term) -> String
-  public static func get_footprint(_ expression: Term) -> OperatorFootprint
+  public static func n(_ name: String, _ operands: Term...)-> Term // create a new expression
+  public static func get_name(_ expression: Term) -> String // return the name of the operator 
+  public static func arity(_ expression: Term) -> Int // return the arity of the operator
+  public static func is_operator(_ expression: Term) -> Bool // check if the expression is really an operation
+  public static func eval(_ expression: Term) -> Term // evaluate the sub term of the expression 
+  public static func pprint(_ expression: Term) -> String // pretty print the operator 
+  public static func get_footprint(_ expression: Term) -> OperatorFootprint // return the footprint of the expression
 }
 ``` 
+
+As *ProofKit* is typed the footprint of the operator is used to distinguish which axioms should be used to evaluate the expression (as ```nat + nat``` is different from ```int + int```)
+
 ## Footprint
+The operator footprint is represented by the structure ```OperatorFootprint``` that is both ```Hashable``` and ```CustomStringConvertible```. 
+
+It contains the input types of the operator (as well as its name), in such way is possible to implement the same operator for different ADTs. 
+However you should never use this struct directly as is already used internally from the class ```ADT``` (when calling the method ```add_operator```) and ```ADTManager```.
 
 ## Simplified syntax
 Few operators have a simplified syntax (by the overloading of the swift operators):
