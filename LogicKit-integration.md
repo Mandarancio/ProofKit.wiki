@@ -1,6 +1,7 @@
 It's possible to use the ADT and its terms to create interesting logical expression to use with *LogicKit*, few examples are available in the [[demo section|Demos#goaldemo]].
 
 In particular the functions that make it possible are ```ADTm.geval(Term, Term)``` and ```ADT.belong(Term)``` however you will not call it directly as some user friendly syntax:
+
 |Syntax| Semantic| Function called|
 |---|---|----|
 |```Term ∈ ADT.Type: Goal```|  Term in ADT|```ADT.belong(Term)```|
