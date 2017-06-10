@@ -38,7 +38,7 @@ let c = Integer.n(-3) // instead of Integer.int(2,5) or Integer.int(0,3)
 
 ## Create a new ADT
 
-If you wish to extend the list of ADTs with a new custom ADT I suggest you to look at the [[demo|Demos#ADTDemo]] ```Demo/Source/ADTDemo```
+If you wish to extend the list of ADTs with a new custom ADT I suggest you to look at the [[demo|Demos#adtdemo]] ```Demo/Source/ADTDemo```
 ### New Class
 First you have to implement the new ADT class, that should inherit from ADT, for example if you wish add the Char ADT class (that is nothing else that a long enumeration of characters:
 
