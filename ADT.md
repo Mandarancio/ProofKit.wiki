@@ -67,20 +67,22 @@ class Char: ADT{
     self.add_generator("c", Char.c)
     // ....
   }
-  // generator functions always (Term...)->Term
+   // generator functions always (Term...)->Term
   static public func a(_ :Term...)-> Term{
-    return Value<String>("a")
+    return new_term(Value<String>("a"), "char")
   }
   static public func b(_ :Term...)-> Term{
-    return Value<String>("b")
+    return new_term(Value<String>("b"), "char")
   }
   static public func c(_ :Term...)-> Term{
-    return Value<String>("c")
+    return new_term(Value<String>("c"), "char")
   }
   // ....
 }
 ```
 The static function are the generators, however you have to declare it in the constructor using the method ```add_generator(_ name: String, _ generator: (Term...)->Term, arity: Int = 0)```. In this way the ADT knows the generator and will use it for example for the inductive proof.
+
+The function ```new_term(Term, String)``` is very **important** as it add to the term the typing overhead needed to the rest of the framework to work correctly.
 
 Then if you wish to some operator the procedure is similar:
 
@@ -104,13 +106,13 @@ class Char: ADT{
   }
   // generator functions always (Term...)->Term
   static public func a(_ :Term...)-> Term{
-    return Value<String>("a")
+    return new_term(Value<String>("a"), "char")
   }
   static public func b(_ :Term...)-> Term{
-    return Value<String>("b")
+    return new_term(Value<String>("b"), "char")
   }
   static public func c(_ :Term...)-> Term{
-    return Value<String>("c")
+    return new_term(Value<String>("c"), "char")
   }
   // ....
 
