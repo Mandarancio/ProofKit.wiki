@@ -36,7 +36,7 @@ Few operators have a simplified syntax (by the overloading of the swift operator
 |or       |&#124;&#124;|Boolean    |
 
 Different syntax:
-```
+```swift
 let exp1 = Nat.add(Nat.n(3), Nat.n(4))
 let exp2 = Nat.n(3) + Nat.n(4)
 ```
