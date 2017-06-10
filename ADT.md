@@ -37,3 +37,48 @@ let c = Integer.n(-3) // instead of Integer.int(2,5) or Integer.int(0,3)
 ```
 
 ## Create a new ADT
+
+If you wish to extend the list of ADTs with a new custom ADT I suggest you to look at the demo Demo/Source/ADTDemo
+
+First you have to implement the new ADT class, that should inherit from ADT, for example if you wish add the Char ADT class (that is nothing else that a long enumeration of characters:
+
+```swift 
+import LogicKit
+import ProofKit
+
+// A Simple custom ADT: Char
+class Char: ADT{
+  // ADT Constructor
+  public init(){
+    super.init("char") // name of your adt
+  }
+}
+```
+
+Then you should add some generators:
+```
+class Char: ADT{
+  // ADT Constructor
+  public init(){
+    super.init("char") // name of your adt
+    // add your generators with its arity (by default 0)
+    self.add_generator("a", Char.a)
+    self.add_generator("b", Char.b)
+    self.add_generator("c", Char.c)
+    // ....
+  }
+  // generator functions always (Term...)->Term
+  static public func a(_ :Term...)-> Term{
+    return Value<String>("a")
+  }
+  static public func b(_ :Term...)-> Term{
+    return Value<String>("b")
+  }
+  static public func c(_ :Term...)-> Term{
+    return Value<String>("c")
+  }
+  // ....
+}
+```
+The static function are the generators, however you have to declare it in the constructor using the method ```add_generator(_ name: String, _ generator: (Term...)->Term, arity: Int = 0)```. In this way the ADT knows the generator and will use it for example for the inductive proof.
+
