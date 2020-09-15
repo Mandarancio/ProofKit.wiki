@@ -8,12 +8,21 @@ If you wish to use to use *ProofKit* in your project, your ```package.swift``` s
 import PackageDescription
 
 let package = Package(
-    name: "YOUR_PROJECT_NAME",
+    name: "YourPackageName",
     dependencies: [
-        .Package(url: "https://github.com/kyouko-taiga/LogicKit",
-                 majorVersion: 0),
-        .Package(url: "https://github.com/Mandarancio/ProofKit",
-                 majorVersion: 0),
+        // Dependencies declare other packages that this package depends on.
+        .package(
+            url: "https://github.com/Mandarancio/ProofKit.git",
+            .branch("master")
+        ),
+    ],
+    targets: [
+        .target(
+            name: "YourPackageName",
+            dependencies: ["ProofKit"]),
+        .testTarget(
+            name: "YourPackageNameTests",
+            dependencies: ["YourPackageName"]),
     ]
 )
 ```
